@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-family-sans);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
