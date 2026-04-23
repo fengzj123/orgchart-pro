@@ -1,159 +1,100 @@
-# OrgChart Pro - Visual Impact Landing Page
+# OrgChart Pro - 方案一：档案迷宫（The Paper Labyrinth）
 
-## Design Direction: "The Crack" - Maximum Visual Impact
+## 设计方向
+复古档案馆风格。用户进入页面仿佛置身于一个巨大的档案馆——无尽的纸张从四面八方延伸，形成错综复杂的走廊。
 
-### Concept
-The hero breaks conventions with a literal "crack" through the screen — a split that reveals the product's value. The first thing users see is a visual metaphor: the chaos of manual org chart building, split open to reveal clarity.
+## 色彩基调
+- 主色：做旧米白 `#E8E4DC`（陈年纸张）
+- 辅色：炭黑 `#1A1A1A`（墨水）
+- 点缀：锈红 `#8B4513`（档案印章）
+- 高亮：琥珀 `#F59E0B`
 
----
+## 核心视觉元素
 
-## Visual Design
+### 1. 档案柜入口（Hero）
+- 屏幕中央是巨大的旋转档案柜
+- 档案柜由多层抽屉组成
+- 用户滚动时柜子缓慢旋转，抽屉依次"弹出"
+- CEO名字以超大标题形式充满背景
 
-### Color Palette
-- **Background**: Deep charcoal `#0D0D0F` (near-black)
-- **Crack fill**: Bright gradient from `#3B82F6` (blue) to `#8B5CF6` (violet)
-- **Text primary**: White `#FFFFFF`
-- **Text secondary**: `#71717A` (zinc-500)
-- **Accent glow**: `#60A5FA` (blue-400)
+### 2. 档案标签导航
+- 左侧固定的"档案索引"侧边栏
+- 每个层级是一个可点击的标签
+- 标签带有真实纸张的质感（微微泛黄、有折痕）
+- 点击标签跳转到对应层级
 
-### Typography
-- **Display**: "Space Grotesk" — geometric, bold, modern
-- **Hero split text**: "KNOW" and "WHO" split by the crack, massive scale (80-120px)
-- **Body**: Inter — readable, professional
+### 3. 报纸栏目排版
+- 内容区域采用编辑部杂志风的大标题
+- 文字分为多栏，但不是整齐网格
+- 带有微妙的倾斜角度，模拟纸张堆叠的真实感
 
-### The Crack Effect (CSS)
-- A diagonal or vertical "gap" through the hero section
-- The crack reveals a bright gradient (blue→violet)
-- The org chart "glows" from within the crack
-- Subtle animation: the crack pulses gently, inviting attention
+### 4. 档案注释卡片
+- SEO描述文字以"档案注释"形式呈现
+- 大小不一、角度各异的注释悬浮在节点周围
+- 通过虚线相连，模拟手写笔记的连线
 
-### Hero Section
-- Full viewport height
-- Split layout: left side darker, right side has the crack with glowing light
-- Title: Two large words "KNOW" and "WHO" with the crack running between them
-- Subtitle: "Build org charts in minutes, not hours" in smaller text below
-- CTA Button: A 3D "projected" button that looks like it's floating above the surface
-- Animated org chart nodes visible through/near the crack
+### 5. 滚动叙事
+- 首页：档案柜入口
+- 第一章：CEO档案展开
+- 第二章：C-suite星云
+- 第三章：VP层神经网络
+- 过渡区：档案注释和SEO内容
 
-### 3D Projected CTA Button
-- CSS 3D transforms to create depth
-- Box shadow layered to simulate projection
-- Hover: slight lift + glow effect
-- Color: bright blue with white text
-- Text: "Start Free"
+## 技术实现
 
-### Background Atmosphere
-- Subtle dot grid pattern
-- Faint radial gradient behind the crack area
-- Noise texture overlay (very subtle, 2-3% opacity)
+### 动画
+- GSAP ScrollTrigger 控制档案柜旋转和抽屉弹出
+- 滚动视差效果
+- 标签悬停时飘出档案卡效果
 
-### Sections Below Hero
-1. **Problem Section**: Three pain points with bold typography
-2. **How It Works**: 3 steps with minimal icons
-3. **Social Proof**: One powerful testimonial
-4. **Pricing**: Two simple tiers
-5. **Footer**: Minimal
+### 排版
+- CSS Grid 实现报纸分栏
+- CSS Variables 管理纸张纹理、泛黄效果
+- 不规则的角度使用 CSS transform
 
-### Animation
-- Page load: Crack "opens" animation (CSS animation)
-- Floating animation on the 3D button
-- Org chart nodes have subtle pulse
+### 字体
+- 标题：Playfair Display（衬线体，编辑感）
+- 正文：Source Serif Pro（可读性强）
+- 标签：JetBrains Mono（等宽，打字机感）
 
----
+## 内容结构
 
-## Layout Structure
+### Hero（档案柜入口）
+- 超大标题：THE ORGCHART
+- 副标题：Know who's who before your call
+- 旋转档案柜可视化（CSS绘制）
+- CTA按钮：Open Archive
 
-```
-[HERO - Full viewport]
-┌─────────────────────────────────────────────┐
-│  [Logo]                    [Nav: How|Pricing│
-│                                             │
-│   KNOW            ┌────┐                    │
-│                   │CRACK│ WHO               │
-│                   │     │                  │
-│   Build org charts in minutes, not hours   │
-│                                             │
-│              [ Floating 3D CTA ]           │
-│                                             │
-│        [Org Chart nodes glow in crack]     │
-└─────────────────────────────────────────────┘
+### Why Section（档案馆哲学）
+- 3个档案注释，讲述为什么销售需要Org Chart
 
-[PAIN POINTS - 3 columns]
-[HOW IT WORKS - Horizontal steps]
-[TESTIMONIAL - Centered quote]
-[PRICING - 2 cards]
-[FOOTER - Simple]
-```
+### Features Section（档案工具箱）
+- 6个功能，以档案卡片形式展示
+- 每个卡片有图标、标题、描述
 
----
+### Use Cases（档案应用场景）
+- 4个场景，档案标签形式
 
-## Technical Approach
+### How It Works（档案查阅指南）
+- 3步骤，档案翻页动画
 
-- **Framework**: Vite + React + TypeScript
-- **Styling**: Tailwind CSS + custom CSS for crack effect
-- **Animation**: CSS keyframes, no external animation library
-- **3D Effect**: CSS transforms + box-shadow stacking
+### Testimonial（档案证言）
+- 大引言，报社风格
 
----
+### FAQ（档案常见问题）
+- 手风琴式展开
 
-## Key CSS Techniques
+### CTA Section（档案入口）
+- 最终行动召唤
 
-### The Crack
-```css
-/* Diagonal crack with gradient fill */
-.crack {
-  position: absolute;
-  width: 4px;
-  background: linear-gradient(180deg, transparent, #3B82F6, #8B5CF6, transparent);
-  filter: blur(1px);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
-}
-```
+### Footer（档案索引）
+- 链接列表
 
-### 3D Projected Button
-```css
-.btn-3d {
-  transform: perspective(1000px) rotateX(5deg);
-  box-shadow: 
-    0 2px 0 0 #1E40AF,
-    0 4px 0 0 #1E3A8A,
-    0 6px 0 0 #1E4B8F,
-    0 8px 20px rgba(0,0,0,0.5);
-}
-```
+## SEO内容
+- 整页约1000字阅读量
+- 每个档案注释80-150字
+- 关键词自然分布在档案注释中
 
-### Floating Animation
-```css
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-```
-
----
-
-## Content
-
-### Hero
-- **Title split**: "KNOW" | crack | "WHO"
-- **Subtitle**: "Stop manually building org charts. Paste from LinkedIn, get a professional chart in seconds."
-- **CTA**: "Start Free"
-- **Tag**: "For Sales Teams"
-
-### Pain Points (3)
-1. "Hours of manual work" — Copy-paste-drag takes half your day
-2. "Enterprise tools are too expensive" — $50K+/year for tools you can't afford
-3. "Data goes stale instantly" — Someone gets promoted, your chart is obsolete
-
-### How It Works (3 steps)
-1. "Copy from LinkedIn" — Any format, any size list
-2. "AI organizes instantly" — Hierarchy detection in seconds
-3. "Export & share" — PNG, PDF, editable formats
-
-### Pricing
-- **Free**: $0, up to 10 people, PNG export
-- **Pro**: $9/month, unlimited, all formats, priority AI
-
-### Footer
-- © 2026 OrgChart Pro
-- Links: About, Privacy, Terms
+## 开发命令
+npm run dev (开发服务器)
+npm run build (构建)
