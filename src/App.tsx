@@ -151,9 +151,30 @@ interface OrgNodeData {
 function OrgChartNode({ data }: { data: OrgNodeData }) {
   return (
     <div className="relative">
-      <div className="w-[220px] rounded-xl bg-gradient-to-b from-[#1a1a2e] to-[#0f0f1a] border border-white/10 p-4 shadow-xl">
-        <div className="text-white font-semibold text-sm truncate">{data.label}</div>
-        <div className="text-zinc-400 text-xs mt-1 truncate">{data.title}</div>
+      <div
+        className="w-[220px] rounded-lg p-4 shadow-md border-2 border-dashed border-[#8B4513]/40"
+        style={{
+          backgroundColor: '#FFFEF5',
+          boxShadow: '4px 4px 0 rgba(139, 69, 19, 0.15)',
+        }}
+      >
+        <div
+          className="font-semibold text-sm truncate"
+          style={{ fontFamily: "'Playfair Display', serif", color: '#1A1A1A' }}
+        >
+          {data.label}
+        </div>
+        <div
+          className="text-xs mt-1 truncate"
+          style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+        >
+          {data.title}
+        </div>
+        {/* Archive tag decoration */}
+        <div
+          className="absolute -top-2 -right-2 w-4 h-4 rounded-full"
+          style={{ backgroundColor: '#8B4513' }}
+        />
       </div>
     </div>
   )
@@ -189,8 +210,8 @@ function buildFlowFromTree(tree: TreeNode | null): { nodes: Node[]; edges: Edge[
     source: parentId,
     target: childId,
     type: 'smoothstep',
-    style: { stroke: '#3b82f6', strokeWidth: 2 },
-    markerEnd: { type: 'arrowclosed' as const, color: '#3b82f6' },
+    style: { stroke: '#8B4513', strokeWidth: 2 },
+    markerEnd: { type: 'arrowclosed' as const, color: '#8B4513' },
   }))
 
   return { nodes, edges }
@@ -879,15 +900,26 @@ function InputView({ onBuild }: { onBuild: (input: string) => void }) {
   const [input, setInput] = useState('')
 
   return (
-    <div className="min-h-screen bg-[#0D0D0F] text-white flex flex-col">
+    <div
+      className="min-h-screen text-[#1A1A1A] flex flex-col"
+      style={{ backgroundColor: '#E8E4DC', backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E\")" }}
+    >
+      {/* Google Fonts */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+Pro:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+      `}</style>
+
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0D0D0F]/80 backdrop-blur-md border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b-2 border-[#8B4513]/30"
+        style={{ backgroundColor: 'rgba(232, 228, 220, 0.95)' }}
+      >
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-8 h-8" style={{ color: '#8B4513' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
             </svg>
-            <span className="font-bold text-xl">OrgChart Pro</span>
+            <span className="font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>THE ORGCHART</span>
           </div>
         </div>
       </nav>
@@ -896,35 +928,74 @@ function InputView({ onBuild }: { onBuild: (input: string) => void }) {
       <div className="flex-1 flex items-center justify-center pt-24 pb-12 px-6">
         <div className="w-full max-w-3xl">
           <div className="text-center mb-8">
-            <h1 className="font-bold text-4xl md:text-5xl text-white mb-4">Build Your Org Chart</h1>
-            <p className="text-zinc-400 text-lg">Paste your list of names and titles. Our AI will analyze the hierarchy and build your org chart instantly.</p>
+            <h1
+              className="font-bold text-4xl md:text-5xl mb-4"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#1A1A1A' }}
+            >
+              Build Your Org Chart
+            </h1>
+            <p
+              className="text-lg"
+              style={{ fontFamily: "'Source Serif Pro', serif", color: '#5C5C5C' }}
+            >
+              Paste your list of names and titles. Our AI will analyze the hierarchy and build your org chart instantly.
+            </p>
           </div>
 
-          <div className="relative">
+          {/* Archive folder style container */}
+          <div
+            className="relative p-6 border-2 border-dashed border-[#8B4513]/40 rounded-lg"
+            style={{ backgroundColor: '#FFFEF5', boxShadow: '6px 6px 0 rgba(139, 69, 19, 0.1)' }}
+          >
+            {/* Archive tab */}
+            <div
+              className="absolute -top-3 left-6 px-3 py-1 text-xs font-bold"
+              style={{ backgroundColor: '#8B4513', color: '#E8E4DC', fontFamily: "'JetBrains Mono', monospace" }}
+            >
+              ARCHIVE INPUT
+            </div>
+
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Paste your list here...\n\nExamples:\nJohn Smith, CEO\nJane Doe, CTO\nMike Johnson, VP of Engineering\nSarah Williams, Director of Marketing\nTom Brown, Senior Engineer\nLisa Chen, Product Manager`}
-              className="w-full h-72 p-6 rounded-2xl bg-[#111113] border border-white/10 text-white placeholder-zinc-600 resize-none focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 font-mono text-sm leading-relaxed"
+              className="w-full h-72 p-6 rounded-lg border-2 border-dashed border-[#D4C5A9] text-[#1A1A1A] placeholder-zinc-500 resize-none focus:outline-none focus:border-[#8B4513]/50 font-mono text-sm leading-relaxed"
+              style={{
+                backgroundColor: '#FFFEF5',
+                fontFamily: "'JetBrains Mono', monospace",
+              }}
             />
-            <div className="absolute bottom-4 right-4 text-zinc-600 text-xs">
+            <div
+              className="absolute bottom-4 right-4 text-xs"
+              style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+            >
               {input.split('\n').filter(l => l.trim()).length} people
             </div>
           </div>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-zinc-500 text-sm">
+            <p
+              className="text-sm"
+              style={{ fontFamily: "'Source Serif Pro', serif", color: '#5C5C5C' }}
+            >
               Supports any format: "Name, Title", "Title - Name", or just names
             </p>
             <button
               onClick={() => { if (input.trim()) onBuild(input) }}
               disabled={!input.trim()}
               className={cn(
-                "px-8 py-3 rounded-lg font-bold text-white transition-all",
+                "px-8 py-3 rounded-lg font-bold transition-all",
                 input.trim()
-                  ? "bg-gradient-to-r from-blue-500 to-violet-500 hover:opacity-90 shadow-lg shadow-blue-500/20"
-                  : "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                  ? "text-white hover:opacity-90 shadow-lg"
+                  : "text-zinc-400 cursor-not-allowed"
               )}
+              style={
+                input.trim()
+                  ? { backgroundColor: '#8B4513', fontFamily: "'JetBrains Mono', monospace", color: '#E8E4DC', boxShadow: '4px 4px 0 #1A1A1A' }
+                  : { backgroundColor: '#D4C5A9', fontFamily: "'JetBrains Mono', monospace" }
+              }
+              onMouseEnter={(e) => { if (input.trim()) e.currentTarget.style.backgroundColor = '#A0522D' }}
+              onMouseLeave={(e) => { if (input.trim()) e.currentTarget.style.backgroundColor = '#8B4513' }}
             >
               Build Org Chart →
             </button>
@@ -932,8 +1003,13 @@ function InputView({ onBuild }: { onBuild: (input: string) => void }) {
         </div>
       </div>
 
-      <footer className="py-6 px-6 border-t border-white/5 text-center">
-        <p className="text-zinc-600 text-sm">Your data stays on your device. Nothing is stored on our servers.</p>
+      <footer className="py-6 px-6 border-t-2 border-[#D4C5A9] text-center">
+        <p
+          className="text-sm"
+          style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+        >
+          Your data stays on your device. Nothing is stored on our servers.
+        </p>
       </footer>
     </div>
   )
@@ -992,7 +1068,7 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
       const el = document.querySelector('.react-flow') as HTMLElement
       if (!el) throw new Error('Flow element not found')
       const dataUrl = await toPng(el, {
-        backgroundColor: '#0D0D0F',
+        backgroundColor: '#E8E4DC',
         pixelRatio: 2,
         quality: 1,
       })
@@ -1008,26 +1084,48 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
   }
 
   return (
-    <div className="h-screen bg-[#0D0D0F] text-white flex flex-col">
-      {/* Toolbar */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0D0D0F]/90 backdrop-blur-md z-10">
+    <div
+      className="h-screen text-[#1A1A1A] flex flex-col"
+      style={{ backgroundColor: '#E8E4DC' }}
+    >
+      {/* Toolbar - Archive Index style */}
+      <div
+        className="flex items-center justify-between px-6 py-4 border-b-2 border-[#D4C5A9] z-10"
+        style={{ backgroundColor: 'rgba(232, 228, 220, 0.95)', backdropFilter: 'blur(8px)' }}
+      >
         <div className="flex items-center gap-4">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm"
+            className="flex items-center gap-2 transition-colors text-sm"
+            style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+            onMouseEnter={(e) => e.currentTarget.style.color = '#1A1A1A'}
+            onMouseLeave={(e) => e.currentTarget.style.color = '#8B4513'}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
             </svg>
             New Chart
           </button>
-          <div className="w-px h-5 bg-white/10" />
-          <span className="text-white font-semibold">OrgChart Pro</span>
+          <div className="w-px h-5 bg-[#D4C5A9]" />
+          <span
+            className="font-bold"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            THE ORGCHART
+          </span>
         </div>
 
         <div className="flex items-center gap-3">
           {pending.length > 0 && (
-            <span className="text-xs text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+            <span
+              className="text-xs px-3 py-1 rounded-full border"
+              style={{
+                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                color: '#F59E0B',
+                borderColor: 'rgba(245, 158, 11, 0.3)',
+                fontFamily: "'JetBrains Mono', monospace",
+              }}
+            >
               {pending.length} pending
             </span>
           )}
@@ -1035,11 +1133,18 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
             onClick={handleExport}
             disabled={loading || exporting || nodes.length === 0}
             className={cn(
-              "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
+              "flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-all",
               loading || exporting || nodes.length === 0
-                ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
-                : "bg-blue-500 hover:bg-blue-600 text-white"
+                ? "cursor-not-allowed"
+                : "hover:opacity-90"
             )}
+            style={
+              loading || exporting || nodes.length === 0
+                ? { backgroundColor: '#D4C5A9', fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }
+                : { backgroundColor: '#8B4513', fontFamily: "'JetBrains Mono', monospace", color: '#E8E4DC', boxShadow: '3px 3px 0 #1A1A1A' }
+            }
+            onMouseEnter={(e) => { if (!loading && !exporting && nodes.length > 0) e.currentTarget.style.backgroundColor = '#A0522D' }}
+            onMouseLeave={(e) => { if (!loading && !exporting && nodes.length > 0) e.currentTarget.style.backgroundColor = '#8B4513' }}
           >
             {exporting ? (
               <>
@@ -1064,29 +1169,46 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
       {/* Flow Area */}
       <div className="flex-1 relative">
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center z-10 bg-[#0D0D0F]/80 backdrop-blur-sm">
+          <div
+            className="absolute inset-0 flex items-center justify-center z-10"
+            style={{ backgroundColor: 'rgba(232, 228, 220, 0.9)', backdropFilter: 'blur(4px)' }}
+          >
             <div className="text-center">
-              <div className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-zinc-400">Analyzing hierarchy...</p>
-              <p className="text-zinc-600 text-sm mt-1">This takes a few seconds</p>
+              <div
+                className="w-12 h-12 border-4 rounded-full animate-spin mx-auto mb-4"
+                style={{ borderColor: 'rgba(139, 69, 19, 0.2)', borderTopColor: '#8B4513' }}
+              />
+              <p style={{ fontFamily: "'Source Serif Pro', serif", color: '#5C5C5C' }}>Analyzing hierarchy...</p>
+              <p className="text-sm mt-1" style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}>This takes a few seconds</p>
             </div>
           </div>
         )}
 
         {error && (
           <div className="absolute inset-0 flex items-center justify-center z-10">
-            <div className="text-center max-w-md p-8">
-              <div className="text-red-400 text-4xl mb-4">⚠</div>
-              <p className="text-white font-medium mb-2">Failed to analyze hierarchy</p>
-              <p className="text-zinc-400 text-sm mb-4">{error}</p>
-              <button onClick={onBack} className="text-blue-400 hover:text-blue-300 text-sm">← Try again</button>
+            <div
+              className="text-center max-w-md p-8 border-2 border-dashed border-red-500/40 rounded-lg"
+              style={{ backgroundColor: '#FFFEF5' }}
+            >
+              <div className="text-4xl mb-4">⚠</div>
+              <p className="font-medium mb-2" style={{ fontFamily: "'Playfair Display', serif", color: '#1A1A1A' }}>Failed to analyze hierarchy</p>
+              <p className="text-sm mb-4" style={{ fontFamily: "'Source Serif Pro', serif", color: '#5C5C5C' }}>{error}</p>
+              <button
+                onClick={onBack}
+                className="text-sm transition-colors"
+                style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#1A1A1A'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#8B4513'}
+              >
+                ← Try again
+              </button>
             </div>
           </div>
         )}
 
         {!loading && !error && nodes.length === 0 && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <p className="text-zinc-500">No org structure could be determined.</p>
+            <p style={{ fontFamily: "'Source Serif Pro', serif", color: '#8B4513' }}>No org structure could be determined.</p>
           </div>
         )}
 
@@ -1097,24 +1219,35 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
           nodeTypes={nodeTypes}
           fitView
           fitViewOptions={{ padding: 0.2 }}
-          style={{ background: '#0D0D0F' }}
+          style={{ background: '#E8E4DC' }}
           proOptions={{ hideAttribution: true }}
         >
-          <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="rgba(255,255,255,0.05)" />
-          <Controls className="!bg-[#1a1a2e] !border-white/10 !rounded-lg" />
+          <Background
+            variant={BackgroundVariant.Dots}
+            gap={24}
+            size={1}
+            color="rgba(139, 69, 19, 0.1)"
+          />
+          <Controls
+            className="!rounded-lg border-2 border-[#D4C5A9]"
+            style={{ background: '#FFFEF5', borderColor: '#D4C5A9' }}
+          />
           <MiniMap
-            nodeColor="#3b82f6"
-            maskColor="rgba(0,0,0,0.6)"
-            style={{ background: '#111113' }}
+            nodeColor="#8B4513"
+            maskColor="rgba(232, 228, 220, 0.8)"
+            style={{ background: '#FFFEF5' }}
           />
         </ReactFlow>
       </div>
 
       {/* Pending bar */}
       {!loading && pending.length > 0 && (
-        <div className="px-6 py-3 border-t border-white/10 bg-[#111113]">
-          <p className="text-xs text-amber-400">
-            <span className="font-medium">Couldn't place automatically:</span>{' '}
+        <div
+          className="px-6 py-3 border-t-2 border-[#D4C5A9]"
+          style={{ backgroundColor: '#FFFEF5' }}
+        >
+          <p className="text-xs" style={{ fontFamily: "'JetBrains Mono', monospace", color: '#F59E0B' }}>
+            <span className="font-medium">Couldn&apos;t place automatically:</span>{' '}
             {pending.join(', ')}
           </p>
         </div>
