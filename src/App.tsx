@@ -39,7 +39,9 @@ interface LayoutNode {
 
 // ─── API Key ────────────────────────────────────────────────────────────────
 
-const MINIMAX_API_KEY = 'sk-cp-zkwvGZPxCTKRd6DJQuSPwQ6Lp6BhhP6rQicUu81kA018l1ZlFuxYuA2FtrseHzLUiMTMkSMvYe2jIBqlFXDCYF2UWEdpQyYMTIGIyPu0JGujd09hsnpIsng'
+const MINIMAX_API_KEY = 'sk-2af561266a4f44bda5d5ec5c77daa0ca'
+const AI_BASE_URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+const AI_MODEL = 'qwen-plus'
 
 // ─── AI Parse ───────────────────────────────────────────────────────────────
 
@@ -70,26 +72,26 @@ Return JSON format:
 
 Return ONLY the JSON, no explanation.`
 
-  const response = await fetch('https://api.minimaxi.com/v1/chat/completions', {
+  const response = await fetch(`${AI_BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${MINIMAX_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'MiniMax-M2',
+      model: AI_MODEL,
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.3,
     }),
   })
 
   if (!response.ok) {
-    throw new Error(`MiniMax API error: ${response.status}`)
+    throw new Error(`AI API error: ${response.status}`)
   }
 
   const data = await response.json()
   let raw = data.choices?.[0]?.message?.content ?? ''
-  // Strip thinking tags that MiniMax M2 sometimes includes
+  // Strip thinking tags that some models sometimes include
   raw = raw.replace(/<think>[\s\S]*?<\/think>/gi, '')
   raw = raw.replace(/<think>[\s\S]*?/gi, '')
   
