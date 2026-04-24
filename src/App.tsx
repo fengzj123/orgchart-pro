@@ -10,6 +10,7 @@ import {
   BackgroundVariant,
   useReactFlow,
 } from '@xyflow/react'
+import { Handle, Position } from '@xyflow/react'
 import type { Node, Edge, NodeTypes } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { toPng } from 'html-to-image'
@@ -153,6 +154,8 @@ interface OrgNodeData {
 function OrgChartNode({ data }: { data: OrgNodeData }) {
   return (
     <div className="relative">
+      <Handle type="target" position={Position.Top} style={{ background: '#8B4513', width: 8, height: 8 }} />
+      <Handle type="source" position={Position.Bottom} style={{ background: '#8B4513', width: 8, height: 8 }} />
       <div
         className="w-[220px] rounded-lg p-4 shadow-md border-2 border-dashed border-[#8B4513]/40"
         style={{
