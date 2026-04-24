@@ -14,6 +14,8 @@ import { Handle, Position } from '@xyflow/react'
 import type { Node, Edge, NodeTypes } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { toPng } from 'html-to-image'
+import PrivacyView from './PrivacyView'
+import TermsView from './TermsView'
 
 // ─── Utilities ───────────────────────────────────────────────────────────────
 
@@ -235,7 +237,7 @@ function buildFlowFromTree(tree: TreeNode | null): { nodes: Node[]; edges: Edge[
 
 // ─── Landing Page ─────────────────────────────────────────────────────────────
 
-function LandingPage({ onTryFree }: { onTryFree: () => void }) {
+function LandingPage({ onTryFree, onPrivacy, onTerms }: { onTryFree: () => void; onPrivacy: () => void; onTerms: () => void }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [openUseCase, setOpenUseCase] = useState<number | null>(null)
 
@@ -817,91 +819,26 @@ function LandingPage({ onTryFree }: { onTryFree: () => void }) {
       {/* Footer - Archive Index */}
       <footer className="border-t-4 border-[#1A1A1A] py-12" style={{ backgroundColor: '#1A1A1A', color: '#E8E4DC' }}>
         <div className="max-w-5xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            {/* Brand */}
-            <div>
-              <div
-                className="font-bold text-xl mb-4"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                THE ORGCHART
-              </div>
-              <p
-                className="text-sm opacity-70"
-                style={{ fontFamily: "'Source Serif Pro', serif" }}
-              >
-                Know who&apos;s who before your call.
-              </p>
-            </div>
-
-            {/* Product */}
-            <div>
-              <div
-                className="font-bold mb-4"
-                style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
-              >
-                PRODUCT
-              </div>
-              <div className="flex flex-col gap-2">
-                {['Features', 'Pricing', 'Changelog'].map(item => (
-                  <a key={item} href="#" className="text-sm opacity-70 hover:opacity-100 transition-opacity" style={{ fontFamily: "'Source Serif Pro', serif" }}>
-                    {item}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Company */}
-            <div>
-              <div
-                className="font-bold mb-4"
-                style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
-              >
-                COMPANY
-              </div>
-              <div className="flex flex-col gap-2">
-                {['About', 'Blog', 'Careers'].map(item => (
-                  <a key={item} href="#" className="text-sm opacity-70 hover:opacity-100 transition-opacity" style={{ fontFamily: "'Source Serif Pro', serif" }}>
-                    {item}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Legal */}
-            <div>
-              <div
-                className="font-bold mb-4"
-                style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
-              >
-                LEGAL
-              </div>
-              <div className="flex flex-col gap-2">
-                {['Privacy Policy', 'Terms of Service'].map(item => (
-                  <a key={item} href="#" className="text-sm opacity-70 hover:opacity-100 transition-opacity" style={{ fontFamily: "'Source Serif Pro', serif" }}>
-                    {item}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom bar */}
+          {/* Simple footer - copyright + legal links only */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm opacity-50" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
               © 2026 The OrgChart. All rights reserved.
             </p>
-            <div className="flex gap-4">
-              {['Twitter', 'LinkedIn', 'GitHub'].map(social => (
-                <a
-                  key={social}
-                  href="#"
-                  className="text-sm opacity-50 hover:opacity-100 transition-opacity"
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  {social}
-                </a>
-              ))}
+            <div className="flex gap-6">
+              <button
+                onClick={onPrivacy}
+                className="text-sm opacity-50 hover:opacity-100 transition-opacity"
+                style={{ fontFamily: "'JetBrains Mono', monospace", background: 'none', border: 'none', cursor: 'pointer', color: 'inherit' }}
+              >
+                Privacy Policy
+              </button>
+              <button
+                onClick={onTerms}
+                className="text-sm opacity-50 hover:opacity-100 transition-opacity"
+                style={{ fontFamily: "'JetBrains Mono', monospace", background: 'none', border: 'none', cursor: 'pointer', color: 'inherit' }}
+              >
+                Terms of Service
+              </button>
             </div>
           </div>
         </div>
@@ -1303,7 +1240,7 @@ function ChartView({ inputText, onBack, onHome }: ChartViewProps) {
 
 // ─── App Root ────────────────────────────────────────────────────────────────
 
-type View = 'landing' | 'input' | 'chart'
+type View = 'landing' | 'input' | 'chart' | 'privacy' | 'terms'
 
 export default function App() {
   const [view, setView] = useState<View>('landing')
@@ -1319,6 +1256,8 @@ export default function App() {
     setView('landing')
     setInputText('')
   }
+  const handlePrivacy = () => setView('privacy')
+  const handleTerms = () => setView('terms')
 
   if (view === 'chart') {
     return (
@@ -1332,5 +1271,13 @@ export default function App() {
     return <InputView onBuild={handleBuild} onHome={handleHome} />
   }
 
-  return <LandingPage onTryFree={handleTryFree} />
+  if (view === 'privacy') {
+    return <PrivacyView onBack={handleHome} />
+  }
+
+  if (view === 'terms') {
+    return <TermsView onBack={handleHome} />
+  }
+
+  return <LandingPage onTryFree={handleTryFree} onPrivacy={handlePrivacy} onTerms={handleTerms} />
 }
