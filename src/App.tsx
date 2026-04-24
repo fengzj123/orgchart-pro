@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -1034,7 +1034,7 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
   const { fitView } = useReactFlow()
   const [fitDone, setFitDone] = useState(false)
 
-  useMemo(() => {
+  useEffect(() => {
     let cancelled = false
     setLoading(true)
     setError(null)
@@ -1058,11 +1058,11 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
     return () => { cancelled = true }
   }, [inputText])
 
-  useMemo(() => {
+  useEffect(() => {
     if (!loading && nodes.length > 0 && !fitDone) {
       setTimeout(() => { fitView({ padding: 0.2, duration: 400 }); setFitDone(true) }, 150)
     }
-  }, [loading, nodes.length, fitDone])
+  }, [loading, nodes.length, fitDone, fitView])
 
   const handleExport = async () => {
     setExporting(true)
