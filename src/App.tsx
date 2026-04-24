@@ -189,7 +189,18 @@ const nodeTypes: NodeTypes = { orgChart: OrgChartNode }
 function buildFlowFromTree(tree: TreeNode | null): { nodes: Node[]; edges: Edge[] } {
   if (!tree) return { nodes: [], edges: [] }
 
-  const layout = computeTreeLayout(tree)
+  // Assign IDs to tree nodes (API response doesn't include IDs)
+  let idCounter = 0
+  function assignIds(node: TreeNode): TreeNode {
+    const newNode = { ...node, id: String(++idCounter) }
+    if (newNode.children) {
+      newNode.children = newNode.children.map(assignIds)
+    }
+    return newNode
+  }
+  const treeWithIds = assignIds(tree)
+
+  const layout = computeTreeLayout(treeWithIds)
   const nodes: Node[] = layout.map((n) => ({
     id: n.id,
     type: 'orgChart',
@@ -205,7 +216,7 @@ function buildFlowFromTree(tree: TreeNode | null): { nodes: Node[]; edges: Edge[
       collectParents(node.children || [], node.id)
     }
   }
-  collectParents([tree], null)
+  collectParents([treeWithIds], null)
 
   const edges: Edge[] = Array.from(parentMap.entries()).map(([childId, parentId]) => ({
     id: `e-${parentId}-${childId}`,
@@ -1040,17 +1051,21 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
     setError(null)
     setFitDone(false)
 
+    console.log('[ChartView] Starting parseOrgHierarchy with:', inputText)
     parseOrgHierarchy(inputText)
       .then((result) => {
         if (cancelled) return
+        console.log('[ChartView] parseOrgHierarchy result:', result)
         setPending(result.pending)
         const { nodes: flowNodes, edges: flowEdges } = buildFlowFromTree(result.tree)
+        console.log('[ChartView] flowNodes:', flowNodes, 'flowEdges:', flowEdges)
         setNodes(flowNodes)
         setEdges(flowEdges)
         setLoading(false)
       })
       .catch((err) => {
         if (cancelled) return
+        console.error('[ChartView] parseOrgHierarchy error:', err)
         setError(err.message)
         setLoading(false)
       })
