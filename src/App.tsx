@@ -1036,9 +1036,10 @@ function InputView({ onBuild }: { onBuild: (input: string) => void }) {
 interface ChartViewProps {
   inputText: string
   onBack: () => void
+  onHome: () => void
 }
 
-function ChartView({ inputText, onBack }: ChartViewProps) {
+function ChartView({ inputText, onBack, onHome }: ChartViewProps) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState<string[]>([])
@@ -1125,6 +1126,18 @@ function ChartView({ inputText, onBack }: ChartViewProps) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
             </svg>
             New Chart
+          </button>
+          <button
+            onClick={onHome}
+            className="flex items-center gap-2 transition-colors text-sm"
+            style={{ fontFamily: "'JetBrains Mono', monospace", color: '#8B4513' }}
+            onMouseEnter={(e) => e.currentTarget.style.color = '#1A1A1A'}
+            onMouseLeave={(e) => e.currentTarget.style.color = '#8B4513' }
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Home
           </button>
           <div className="w-px h-5 bg-[#D4C5A9]" />
           <span
@@ -1290,11 +1303,15 @@ export default function App() {
     setView('chart')
   }
   const handleBack = () => setView('input')
+  const handleHome = () => {
+    setView('landing')
+    setInputText('')
+  }
 
   if (view === 'chart') {
     return (
       <ReactFlowProvider>
-        <ChartView inputText={inputText} onBack={handleBack} />
+        <ChartView inputText={inputText} onBack={handleBack} onHome={handleHome} />
       </ReactFlowProvider>
     )
   }
